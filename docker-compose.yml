@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  duckdb_demo:
+    build: .
+    container_name: duckdb_demo_container
+    volumes:
+      # Mapeia o diretório atual da sua máquina para /app no contêiner
+      # Isso permite que o script acesse os arquivos CSV/Parquet criados localmente
+      # e salve os arquivos de saída no seu diretório local.
+      - .:/app
+    # Se você precisar de acesso à internet para S3 real, pode ser necessário
+    # configurar credenciais AWS no ambiente ou usar uma rede específica.
+    # Para este exemplo, arquivos locais são suficientes.
